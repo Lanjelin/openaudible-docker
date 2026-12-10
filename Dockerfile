@@ -16,7 +16,8 @@ RUN \
       libwebkit2gtk-4.1-0 && \
   echo "**** installing OpenAudible ****" && \
     wget -q https://github.com/openaudible/openaudible/releases/download/v${OA_VERSION}/OpenAudible_${OA_VERSION}_x86_64.sh && \
-    sh ./OpenAudible_${OA_VERSION}_x86_64.sh -q && \
+    env -u DISPLAY sh ./OpenAudible_${OA_VERSION}_x86_64.sh -q && \
+    test -x /usr/local/bin/OpenAudible && \
     rm OpenAudible_${OA_VERSION}_x86_64.sh && \
   echo "**** cleanup ****" && \
     rm -rf \
